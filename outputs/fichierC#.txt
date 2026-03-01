@@ -1,0 +1,10 @@
+Ligne 1 , math.pow(1, 2) = 1
+Ligne 2 , math.pow(2, 2) = 4
+Ligne 3 , math.pow(3, 2) = 9
+Ligne 4 , math.pow(4, 2) = 16
+Ligne 5 , math.pow(5, 2) = 25
+Ligne 6 , math.pow(6, 2) = 36
+Ligne 7 , math.pow(7, 2) = 49
+Ligne 8 , math.pow(8, 2) = 64
+Ligne 9 , math.pow(9, 2) = 81
+Ligne 10 , math.pow(10, 2) = 100

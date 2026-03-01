@@ -1,0 +1,45 @@
+=====================================
+          JAVA OUTPUT
+=====================================
+
+Fibonacci of 10: 55
+Sum of 5 and 10: 15
+Average of 5 and 10: 7.5
+Max of 5 and 10: 10
+Min of 5 and 10: 5
+Potential Energy of mass 10 and height 5: 490.50000000000006
+Kinetic Energy of mass 10 and velocity 5: 125.0
+Force of mass 10 and acceleration 5: 50.0
+Pressure of force 50 and area 10: 5.0
+Density of mass 10 and volume 5: 2.0
+Random number between 0 and 1: 0.48921299760331405
+Random number between 1 and 10: 1.5889457498986257
+Factorial of 5: 120
+Absolute value of -5: 5.0
+Absolute value of 5: 5.0
+Price with tax of 100 and tax rate of 20: 120.0
+Distance between points (0,0) and (3,4): 5.0
+Celsius to Fahrenheit of 0: 32.0
+Celsius to Fahrenheit of 100: 212.0
+Kilometers to Miles of 1: 0.621371
+Ligne 0: 0.0
+Ligne 1: 1.0
+Ligne 2: 4.0
+Ligne 3: 9.0
+Ligne 4: 16.0
+Ligne 5: 25.0
+Ligne 6: 36.0
+Ligne 7: 49.0
+Ligne 8: 64.0
+Ligne 9: 81.0
+Ligne 10: 100.0
+
+--- AI Classification Demo (Java) ---
+
+'Ce produit est excellent' => Négatif
+'C'est nul' => Négatif
+'Service excellent' => Négatif
+'Très déçu' => Négatif
+Accuracy: 50%
+
+=====================================

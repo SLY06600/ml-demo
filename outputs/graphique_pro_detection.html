@@ -1,0 +1,35 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard Méthodes de Détection</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body style="margin:0;font-family:Segoe UI,Arial,sans-serif;">
+  <div id="plot" style="width:100vw;height:100vh;"></div>
+  <script>
+    const labels = ["Conductimétrie","Impédimétrie","LAMP","PCR multiplex","PCR temps réel","Potentiométrie","Bio-Chimiluminescence","ELISA","Ampérométrie","QCM","SH-SAW","SPR","Culture"];
+    const xs = [1.1,1.6,0.7,1.4,2.6,2.2,7.8,11,0.9,4.2,5.5,3.1,72];
+    const ys = [2100,1200,350,500,650,800,9200,700,4800,5200,3500,6800,120];
+    const sizes = [5,7,6,8,8,5,9,7,6,8,8,9,10];
+    const clusters = [0,0,0,0,0,0,1,2,3,3,3,3,4];
+    const trendX = [0.5,0.5394,0.5819,0.6277,0.6772,0.7306,0.7881,0.8502,0.9172,0.9895,1.0674,1.1515,1.2423,1.3402,1.4458,1.5597,1.6826,1.8151,1.9581,2.1124,2.2789,2.4584,2.6521,2.8611,3.0865,3.3297,3.5921,3.8751,4.1804,4.5098,4.8651,5.2485,5.662,6.1081,6.5894,7.1086,7.6686,8.2729,8.9247,9.6279,10.3865,11.2049,12.0877,13.0401,14.0676,15.176,16.3717,17.6616,19.0532,20.5545,22.174,23.9211,25.8059,27.8391,30.0326,32.3989,34.9517,37.7056,40.6765,43.8814,47.3389,51.0688,55.0926,59.4334,64.1162,69.168,74.6179,80.4971,86.8396,93.6818,101.0631,109.026,117.6164,126.8835,136.8808,147.6659,159.3007,171.8522,185.3927,200];
+    const trendY = [2253.9876,2212.6255,2172.0223,2132.1643,2093.0377,2054.629,2016.9252,1979.9133,1943.5806,1907.9146,1872.9031,1838.5341,1804.7958,1771.6766,1739.1652,1707.2504,1675.9212,1645.1669,1614.977,1585.3411,1556.2491,1527.6909,1499.6567,1472.137,1445.1224,1418.6034,1392.5711,1367.0165,1341.9308,1317.3055,1293.1321,1269.4023,1246.1079,1223.241,1200.7937,1178.7584,1157.1274,1135.8933,1115.0489,1094.587,1074.5006,1054.7829,1035.4269,1016.4261,997.774,979.4642,961.4904,943.8464,926.5262,909.5238,892.8335,876.4494,860.366,844.5777,829.0791,813.865,798.93,784.2691,769.8773,755.7495,741.881,728.267,714.9028,701.7839,688.9057,676.2638,663.8539,651.6718,639.7132,627.974,616.4503,605.138,594.0333,583.1324,572.4315,561.9271,551.6153,541.4928,531.5561,521.8017];
+    const scatter = {
+      type: 'scatter', mode: 'markers+text',
+      x: xs, y: ys, text: labels, textposition: 'top center',
+      marker: { size: sizes.map(s => s * 2.5), color: clusters, colorscale: 'Viridis', line: {color: '#222', width: 1} },
+      name: 'Clustering auto' 
+    };
+    const trend = { type: 'scatter', mode: 'lines', x: trendX, y: trendY, line: {color:'#d62728', width:3}, name: 'Régression log-log auto' }; 
+    const layout = {
+      title: 'Méthodes de Détection – Dashboard Interactif',
+      xaxis: { title: "Durée d'analyse (h)", type:'log' },
+      yaxis: { title: 'Coût (€ / unité)', type:'log' },
+      legend: { orientation: 'h' }
+    }; 
+    Plotly.newPlot('plot', [scatter, trend], layout, {responsive:true});
+  </script>
+</body>
+</html>

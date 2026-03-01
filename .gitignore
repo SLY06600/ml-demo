@@ -1,0 +1,111 @@
+# .NET / C#
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.user
+.vs/
+.vscode/
+*.suo
+*.sln.iml
+packages.lock.json
+*.nupkg
+*.nuspec
+
+# Java
+*.class
+*.jar
+target/
+.classpath
+.project
+.settings/
+*.jnilib
+*.so
+jni/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+venv/
+ENV/
+env/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+
+# IDE & Editors
+.vscode/
+.vs/
+*.code-workspace
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+run_*.txt
+check_*.txt
+output.txt
+
+# Build & Temp
+.tmp-java-out/
+bin/
+obj/
+dist/
+build/
+
+# OS specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Project specific
+run_java.bat
+run_java.ps1
+run_java.sh
+MIGRATION_GUIDE.md
+QUICK_FIX_GUIDE.md
+
+# Keep outputs for review but can be regenerated
+# outputs/*.txt
+
+# VS Code workspace
+.vscode/settings.json
+.vscode/launch.json
+.vscode/tasks.json
+
+# NuGet
+.nuget/
+nuget.exe
+.nupkg
+
+# Package files
+NuGetFallbackFolder/

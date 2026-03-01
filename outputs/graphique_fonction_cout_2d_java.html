@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='UTF-8'>
+    <title>Fonction Coût 2D - Machine Learning</title>
+    <script src='https://cdn.plot.ly/plotly-latest.min.js'></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+        h1 { text-align: center; color: #333; }
+        .graph-container { display: flex; justify-content: space-around; }
+        .graph { width: 48%; height: 600px; }
+    </style>
+</head>
+<body>
+    <h1>Fonction Coût J(a, b) - Comparaison Normalisé vs Non-Normalisé</h1>
+    <div class='graph-container'>
+        <div id='graph1' class='graph'></div>
+        <div id='graph2' class='graph'></div>
+    </div>
+    <script>
+        // Graphique 1 : Fonction coût non normalisée
+        var a1 = [], b1 = [], z1 = [];
+        for (var i = 0; i < 300; i++) {
+            var z1Row = [];
+            for (var j = 0; j < 300; j++) {
+                var aVal = 0.001 + i * (0.057 - 0.001) / 299.0;
+                var bVal = j / 299.0;
+                if (i === 0) b1.push(bVal);
+                var J = 8.0 + 0.5 * Math.pow(aVal - 0.029, 2) / 0.0003 + 0.8 * Math.pow(bVal - 0.5, 2) - 0.6 * (aVal - 0.029) * (bVal - 0.5) / 0.05;
+                z1Row.push(J);
+            }
+            a1.push(0.001 + i * (0.057 - 0.001) / 299.0);
+            z1.push(z1Row);
+        }
+
+        // Graphique 2 : Fonction coût normalisée
+        var a2 = [], b2 = [], z2 = [];
+        for (var i = 0; i < 300; i++) {
+            var z2Row = [];
+            for (var j = 0; j < 300; j++) {
+                var aVal = i / 299.0;
+                var bVal = j / 299.0;
+                if (i === 0) b2.push(bVal);
+                var J = (Math.pow(aVal - 0.5, 2) + Math.pow(bVal - 0.5, 2)) * 2.5 + 0.2;
+                z2Row.push(J);
+            }
+            a2.push(i / 299.0);
+            z2.push(z2Row);
+        }
+
+        var data1 = [{
+            type: 'contour',
+            x: a1, y: b1, z: z1,
+            colorscale: 'Viridis',
+            contours: { showlabels: true },
+            colorbar: { title: 'Coût J' }
+        }];
+
+        var data2 = [{
+            type: 'contour',
+            x: a2, y: b2, z: z2,
+            colorscale: 'Viridis',
+            contours: { showlabels: true },
+            colorbar: { title: 'Coût J' }
+        }];
+
+        var layout1 = { title: 'Fonction coût non normalisée J(a,b)', xaxis: { title: 'pente a' }, yaxis: { title: 'ordonnée b' } };
+        var layout2 = { title: 'Fonction coût normalisée J(a,b)', xaxis: { title: 'pente a' }, yaxis: { title: 'ordonnée b' } };
+
+        Plotly.newPlot('graph1', data1, layout1);
+        Plotly.newPlot('graph2', data2, layout2);
+    </script>
+</body>
+</html>
